@@ -14,3 +14,9 @@ FORM = {
     "air": ("Air putih", "Total pada tanggal ini (mL)", "number", "Target pribadi (mL)", "number"),
     "olahraga": ("Olahraga", "Jenis olahraga", "text", "Durasi (menit)", "number")
 }
+
+def get_db():
+    if "koneksi" not in g:
+        g.koneksi = KoneksiDatabase(app.config["DATABASE"])
+        g.koneksi.init_db()
+    return g.koneksi
