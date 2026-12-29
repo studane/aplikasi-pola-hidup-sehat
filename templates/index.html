@@ -92,3 +92,11 @@
             {% endfor %}
             </tbody>
         </table>
+        {% else %}
+            <p>Belum ada catatan{{ ' pada tanggal ini' if not semua }}. Pilih aktivitas di atas untuk mulai mencatat.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+</main>
+</body>
+</html>
