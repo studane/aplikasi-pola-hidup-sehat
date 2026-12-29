@@ -36,3 +36,16 @@ class Mahasiswa:
 
     def getNim(self):
         return self.__nim
+
+class AktivitasHarian(ABC):
+    def __init__(self, tanggal, isi, nilai):
+        self.id = None
+        self.tanggal = cek_tanggal(tanggal)
+        self.isi = str(isi).strip()
+        self.nilai = str(nilai).strip()
+        if not self.isi or not self.nilai:
+            raise ValueError("Lengkapi kedua isian aktivitas.")
+
+    @abstractmethod
+    def hitungNilai(self):
+        pass
