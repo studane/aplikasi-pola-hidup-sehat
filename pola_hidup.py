@@ -103,3 +103,17 @@ class AktivitasOlahraga(AktivitasHarian):
 
     def __str__(self):
         return f"{self.isi} selama {self.hitungNilai():g} menit"
+
+def buat_aktivitas(jenis, tanggal, isi, nilai):
+    if jenis == "tidur":
+        kegiatan = AktivitasTidur(tanggal, isi, nilai)
+    elif jenis == "makan":
+        kegiatan = CatatanMakan(tanggal, isi, nilai)
+    elif jenis == "air":
+        kegiatan = CatatanAir(tanggal, isi, nilai)
+    elif jenis == "olahraga":
+        kegiatan = AktivitasOlahraga(tanggal, isi, nilai)
+    else:
+        raise ValueError("Jenis aktivitas tidak tersedia.")
+    kegiatan.hitungNilai() 
+    return kegiatan
