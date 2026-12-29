@@ -94,3 +94,13 @@ def formulir(jenis, lama):
             flash(str(error))
     return render_template("form.html", jenis=jenis, kolom=FORM[jenis],
                            tanggal=tanggal, lama=lama)
+
+@app.route("/hapus/<int:nomor>", methods=["POST"])
+def hapus(nomor):
+    daftar = riwayat()
+    lama = daftar.cari(nomor)
+    if lama is None:
+        abort(404)
+    daftar.hapus(nomor)
+    flash("Catatan berhasil dihapus.")
+    return redirect(url_for("index", tanggal=lama.tanggal))
