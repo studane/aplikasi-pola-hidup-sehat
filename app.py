@@ -72,3 +72,10 @@ def tambah(jenis):
     if jenis not in FORM:
         abort(404)
     return formulir(jenis, None)
+
+@app.route("/ubah/<int:nomor>", methods=["GET", "POST"])
+def ubah(nomor):
+    lama = riwayat().cari(nomor)
+    if lama is None:
+        abort(404)
+    return formulir(lama.jenis, lama)
