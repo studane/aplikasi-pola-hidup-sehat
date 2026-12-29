@@ -230,3 +230,9 @@ class RiwayatAktivitas:
     def hapus(self, nomor):
         self.db.execute("DELETE FROM aktivitas WHERE id = ? AND nim = ?", (nomor, self.nim))
         self.db.commit()
+
+if __name__ == "__main__":
+    koneksi = KoneksiDatabase()
+    koneksi.init_db()
+    koneksi.db.close()
+    print("Database siap digunakan.")
