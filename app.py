@@ -25,3 +25,10 @@ def get_db():
 def close_db(error):
     if "koneksi" in g:
         g.koneksi.db.close()
+
+@app.before_request
+def cek_form():
+    if "token" not in session:
+        session["token"] = secrets.token_hex(16)
+    if request.method == "POST" and request.form.get("token") != session["token"]:
+        abort(400, "Formulir kedaluwarsa. Muat ulang halaman.")
