@@ -32,3 +32,10 @@
             {% if jenis == 'air' %}
                 <p>Isi total air yang sudah diminum. Angka baru akan menggantikan total pada tanggal yang sama.</p>
             {% endif %}
+            <button>Simpan catatan</button>
+            <a href="{{ url_for('index', tanggal=tanggal) }}">Batal</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>
