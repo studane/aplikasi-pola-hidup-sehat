@@ -49,3 +49,19 @@ class AktivitasHarian(ABC):
     @abstractmethod
     def hitungNilai(self):
         pass
+
+class AktivitasTidur(AktivitasHarian):
+    jenis = "tidur"
+
+    def hitungNilai(self):
+        mulai = cek_jam(self.isi)
+        bangun = cek_jam(self.nilai)
+        # Jika melewati tengah malam, sisa pembagian memberi durasi yang benar.
+        menit = (bangun.hour - mulai.hour) * 60 + bangun.minute - mulai.minute
+        if menit == 0:
+            raise ValueError("Jam tidur dan bangun harus berbeda.")
+        return (menit % 1440) / 60
+
+    def __str__(self):
+        jam = f"{round(self.hitungNilai(), 2):g}".replace(".", ",")
+        return f"{self.isi} – {self.nilai} ({jam} jam)"
