@@ -69,3 +69,26 @@
                 <a href="{{ url_for('index', tanggal=tanggal, semua=1) }}">Semua tanggal</a>
             {% endif %}
         </div>
+        {% if data %}
+        <table>
+            <thead>
+                <tr><th>Tanggal</th><th>Aktivitas</th><th>Detail</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+            {% for a in data %}
+                <tr>
+                    <td>{{ a.tanggal }}</td>
+                    <td>{{ pilihan[a.jenis][0] }}</td>
+                    <td>{{ a }}</td>
+                    <td>
+                        <a href="{{ url_for('ubah', nomor=a.id) }}">Ubah</a>
+                        <form method="post" action="{{ url_for('hapus', nomor=a.id) }}"
+                              onsubmit="return confirm('Hapus catatan ini?')">
+                            <input type="hidden" name="token" value="{{ session.token }}">
+                            <button class="teks hapus">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
