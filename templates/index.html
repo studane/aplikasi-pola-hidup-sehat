@@ -8,3 +8,16 @@
 </head>
 <body>
 <main class="{{ 'kecil' if not session.get('nim') }}">
+    <header>
+        <div>
+            <small>PBO · KELOMPOK 4</small>
+            <h1>Pola Hidup Sehat</h1>
+        </div>
+        {% if session.get('nim') %}
+        <form action="{{ url_for('keluar') }}" method="post">
+            <input type="hidden" name="token" value="{{ session.token }}">
+            {{ session.nama }} · {{ session.nim }}
+            <button class="teks">Ganti profil</button>
+        </form>
+        {% endif %}
+    </header>
