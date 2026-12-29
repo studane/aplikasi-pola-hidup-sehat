@@ -65,3 +65,13 @@ class AktivitasTidur(AktivitasHarian):
     def __str__(self):
         jam = f"{round(self.hitungNilai(), 2):g}".replace(".", ",")
         return f"{self.isi} – {self.nilai} ({jam} jam)"
+
+class CatatanMakan(AktivitasHarian):
+    jenis = "makan"
+
+    def hitungNilai(self):
+        cek_jam(self.nilai)
+        return 1  # Satu catatan berarti satu kali makan.
+
+    def __str__(self):
+        return f"{self.isi} pukul {self.nilai}"
