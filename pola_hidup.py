@@ -91,3 +91,15 @@ class CatatanAir(AktivitasHarian):
 
     def __str__(self):
         return f"{angka(self.isi):g} dari {angka(self.nilai):g} mL"
+
+class AktivitasOlahraga(AktivitasHarian):
+    jenis = "olahraga"
+
+    def hitungNilai(self):
+        menit = angka(self.nilai)
+        if not 0 < menit <= 1440:
+            raise ValueError("Durasi harus lebih dari 0 dan maksimal 1.440 menit.")
+        return menit
+
+    def __str__(self):
+        return f"{self.isi} selama {self.hitungNilai():g} menit"
