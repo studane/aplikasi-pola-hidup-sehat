@@ -167,3 +167,6 @@ class KoneksiDatabase:
             self.db.commit()
         elif baris["nama"].casefold() != orang.nama.casefold():
             raise ValueError("Nama tidak sesuai dengan NIM yang sudah tersimpan.")
+
+KOLOM = {"tidur": ("jam_tidur", "jam_bangun"), "makan": ("makanan", "jam_makan"),
+         "air": ("jumlah_ml", "target_ml"), "olahraga": ("olahraga", "durasi_menit")}
