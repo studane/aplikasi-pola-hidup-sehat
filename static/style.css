@@ -23,3 +23,7 @@ button + a { margin-left: 12px; }
 .ringkasan { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 20px; gap: 12px; }
 .ringkasan div { background: #eaf5ef; border-radius: 8px; padding: 15px; }
 strong { display: block; font-size: 22px; margin: 3px 0 10px; }
+table { border-collapse: collapse; width: 100%; margin-top: 14px; text-align: left; }
+td, th { padding: 12px 6px; border-bottom: 1px solid #deebe4; }
+th { color: #537065; font-size: 14px; }
+td form { display: inline; }
