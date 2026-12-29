@@ -11,3 +11,9 @@ def cek_tanggal(teks):
         return date.fromisoformat(teks).isoformat()
     except ValueError:
         raise ValueError("Pilih tanggal yang valid.") from None
+
+def cek_jam(teks):
+    try:
+        return datetime.strptime(teks, "%H:%M")
+    except ValueError:
+        raise ValueError("Gunakan format jam 24 jam, misalnya 06:30.") from None
