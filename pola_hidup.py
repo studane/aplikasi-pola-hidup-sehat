@@ -26,3 +26,13 @@ def angka(teks):
     if not isfinite(nilai) or nilai < 0:
         raise ValueError("Masukkan angka valid yang tidak negatif.")
     return nilai
+
+class Mahasiswa:
+    def __init__(self, nim, nama):
+        self.__nim = nim.strip()
+        self.nama = " ".join(nama.split())
+        if not self.__nim or not self.nama:
+            raise ValueError("NIM dan nama wajib diisi.")
+
+    def getNim(self):
+        return self.__nim
