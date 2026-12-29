@@ -29,3 +29,6 @@
                        value="{{ request.form.get('nilai', lama.nilai if lama else '') }}"
                        {% if kolom[4] == 'number' %}min="0" step="any"{% endif %}>
             </label>
+            {% if jenis == 'air' %}
+                <p>Isi total air yang sudah diminum. Angka baru akan menggantikan total pada tanggal yang sama.</p>
+            {% endif %}
