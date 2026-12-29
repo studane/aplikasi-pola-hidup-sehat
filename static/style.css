@@ -14,3 +14,9 @@ label { display: block; font-weight: bold; margin-bottom: 18px; }
 input, button { padding: 9px 12px; border-radius: 6px; font: inherit; }
 input { border: 1px solid #a4bab1; color: inherit; background: white; min-width: 0; }
 label input { display: block; width: 100%; margin-top: 5px; font-weight: normal; }
+button { background: #126448; color: white; border: 0; cursor: pointer; font-weight: bold; }
+button:hover { background: #084633; }
+a, .teks { color: #116548; text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+.teks, .teks:hover { padding: 0; margin-left: 10px; background: none; font-weight: normal; }
+.hapus { color: #a53028; }
+button + a { margin-left: 12px; }
