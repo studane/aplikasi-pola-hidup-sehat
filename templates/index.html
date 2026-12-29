@@ -60,3 +60,12 @@
             {% endfor %}
         </div>
     </section>
+    <section>
+        <div class="baris">
+            <h2>Riwayat {{ 'semua tanggal' if semua else 'harian' }}</h2>
+            {% if semua %}
+                <a href="{{ url_for('index', tanggal=tanggal) }}">Tanggal terpilih</a>
+            {% else %}
+                <a href="{{ url_for('index', tanggal=tanggal, semua=1) }}">Semua tanggal</a>
+            {% endif %}
+        </div>
