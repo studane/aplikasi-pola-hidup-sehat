@@ -25,3 +25,19 @@
     {% for pesan in get_flashed_messages() %}
         <p class="pesan" role="status">{{ pesan }}</p>
     {% endfor %}
+
+    {% if not session.get('nim') %}
+    <section>
+        <h2>Profil mahasiswa</h2>
+        <p>Isi NIM dan nama untuk membuat profil atau membuka catatan sebelumnya.</p>
+        <form method="post">
+            <input type="hidden" name="token" value="{{ session.token }}">
+            <label>NIM
+                <input name="nim" value="{{ request.form.get('nim', '') }}" required>
+            </label>
+            <label>Nama
+                <input name="nama" value="{{ request.form.get('nama', '') }}" required>
+            </label>
+            <button>Mulai mencatat</button>
+        </form>
+    </section>
