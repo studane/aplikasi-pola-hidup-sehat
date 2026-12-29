@@ -170,3 +170,63 @@ class KoneksiDatabase:
 
 KOLOM = {"tidur": ("jam_tidur", "jam_bangun"), "makan": ("makanan", "jam_makan"),
          "air": ("jumlah_ml", "target_ml"), "olahraga": ("olahraga", "durasi_menit")}
+
+class RiwayatAktivitas:
+    def __init__(self, db, nim):
+        self.db = db
+        self.nim = nim
+
+    def objek(self, baris):
+        jenis = baris["jenis"]
+        a, b = KOLOM[jenis]
+        kegiatan = buat_aktivitas(jenis, baris["tanggal"], baris[a], baris[b])
+        kegiatan.id = baris["id"]
+        return kegiatan
+
+    def lihat(self, tanggal=None):
+        sql = "SELECT * FROM aktivitas WHERE nim = ?"
+        parameter = [self.nim]
+        if tanggal:
+            sql += " AND tanggal = ?"
+            parameter.append(tanggal)
+        sql += " ORDER BY tanggal DESC, id DESC"
+        data = []
+        for baris in self.db.execute(sql, parameter).fetchall():
+            data.append(self.objek(baris))
+        return data
+
+    def cari(self, nomor):
+        baris = self.db.execute("SELECT * FROM aktivitas WHERE id = ? AND nim = ?",
+                                (nomor, self.nim)).fetchone()
+        if baris:
+            return self.objek(baris)
+        return None
+
+    def simpan(self, kegiatan, nomor=None):
+        # Nama kolom hanya berasal dari KOLOM. Nilai pengguna dikirim melalui ?.
+        jenis = kegiatan.jenis
+        a, b = KOLOM[jenis]
+        isi, nilai = kegiatan.isi, kegiatan.nilai
+        if jenis == "air":
+            isi, nilai = angka(isi), angka(nilai)
+            lama = self.db.execute(
+                "SELECT id FROM aktivitas WHERE nim = ? AND tanggal = ? AND jenis = 'air'",
+                (self.nim, kegiatan.tanggal)).fetchone()
+            if lama and nomor is None:
+                nomor = lama["id"]
+            elif lama and nomor != lama["id"]:
+                raise ValueError("Tanggal tujuan sudah punya catatan air. Ubah catatan itu saja.")
+        elif jenis == "olahraga":
+            nilai = angka(nilai)
+
+        if nomor is None:
+            self.db.execute(f"INSERT INTO aktivitas (nim, tanggal, jenis, {a}, {b}) VALUES (?, ?, ?, ?, ?)",
+                            (self.nim, kegiatan.tanggal, jenis, isi, nilai))
+        else:
+            self.db.execute(f"UPDATE aktivitas SET tanggal = ?, {a} = ?, {b} = ? WHERE id = ? AND nim = ? AND jenis = ?",
+                            (kegiatan.tanggal, isi, nilai, nomor, self.nim, jenis))
+        self.db.commit()
+
+    def hapus(self, nomor):
+        self.db.execute("DELETE FROM aktivitas WHERE id = ? AND nim = ?", (nomor, self.nim))
+        self.db.commit()
