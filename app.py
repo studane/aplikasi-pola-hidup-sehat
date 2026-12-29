@@ -32,3 +32,8 @@ def cek_form():
         session["token"] = secrets.token_hex(16)
     if request.method == "POST" and request.form.get("token") != session["token"]:
         abort(400, "Formulir kedaluwarsa. Muat ulang halaman.")
+
+def riwayat():
+    if "nim" not in session:
+        abort(403, "Buka profil dahulu.")
+    return RiwayatAktivitas(get_db().db, session["nim"])
