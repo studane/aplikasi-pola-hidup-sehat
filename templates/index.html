@@ -21,3 +21,7 @@
         </form>
         {% endif %}
     </header>
+
+    {% for pesan in get_flashed_messages() %}
+        <p class="pesan" role="status">{{ pesan }}</p>
+    {% endfor %}
