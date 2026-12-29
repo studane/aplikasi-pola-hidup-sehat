@@ -41,3 +41,12 @@
             <button>Mulai mencatat</button>
         </form>
     </section>
+    {% else %}
+    <section>
+        <div class="baris">
+            <h2>Ringkasan harian</h2>
+            <form method="get">
+                <input aria-label="Tanggal" type="date" name="tanggal" value="{{ tanggal }}" required>
+                <button>Tampilkan</button>
+            </form>
+        </div>
