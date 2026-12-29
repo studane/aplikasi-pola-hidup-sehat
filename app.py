@@ -104,3 +104,8 @@ def hapus(nomor):
     daftar.hapus(nomor)
     flash("Catatan berhasil dihapus.")
     return redirect(url_for("index", tanggal=lama.tanggal))
+
+@app.route("/keluar", methods=["POST"])
+def keluar():
+    session.clear()
+    return redirect(url_for("index"))
