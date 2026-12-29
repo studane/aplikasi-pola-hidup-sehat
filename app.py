@@ -66,3 +66,9 @@ def index():
     data = riwayat().lihat() if semua else hari_ini
     return render_template("index.html", tanggal=tanggal, semua=semua, hasil=hasil,
                            data=data, pilihan=FORM)
+
+@app.route("/tambah/<jenis>", methods=["GET", "POST"])
+def tambah(jenis):
+    if jenis not in FORM:
+        abort(404)
+    return formulir(jenis, None)
