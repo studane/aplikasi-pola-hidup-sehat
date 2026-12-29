@@ -136,3 +136,34 @@ class EvaluasiPolaHidup:
             else:
                 hasil[jenis] = "Belum ada"
         return hasil
+
+class KoneksiDatabase:
+    def __init__(self, lokasi=DATABASE):
+        self.db = sqlite3.connect(lokasi)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys = ON")
+
+    def init_db(self):
+        self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS mahasiswa (
+                nim TEXT PRIMARY KEY, nama TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS aktivitas (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nim TEXT NOT NULL REFERENCES mahasiswa(nim),
+                tanggal TEXT NOT NULL, jenis TEXT NOT NULL,
+                jam_tidur TEXT, jam_bangun TEXT, makanan TEXT, jam_makan TEXT,
+                jumlah_ml REAL, target_ml REAL, olahraga TEXT, durasi_menit REAL
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS satu_total_air
+            ON aktivitas(nim, tanggal) WHERE jenis = 'air';
+        """)
+
+    def bukaProfil(self, orang):
+        nim = orang.getNim()
+        baris = self.db.execute("SELECT nama FROM mahasiswa WHERE nim = ?", (nim,)).fetchone()
+        if baris is None:
+            self.db.execute("INSERT INTO mahasiswa (nim, nama) VALUES (?, ?)", (nim, orang.nama))
+            self.db.commit()
+        elif baris["nama"].casefold() != orang.nama.casefold():
+            raise ValueError("Nama tidak sesuai dengan NIM yang sudah tersimpan.")
