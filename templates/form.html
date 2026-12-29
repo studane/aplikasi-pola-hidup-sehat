@@ -10,3 +10,6 @@
 <main class="kecil">
     <small>POLA HIDUP SEHAT · {{ session.nama }}</small>
     <h1>{{ 'Ubah' if lama else 'Tambah' }} catatan {{ kolom[0]|lower }}</h1>
+    {% for pesan in get_flashed_messages() %}
+        <p role="alert" class="pesan">{{ pesan }}</p>
+    {% endfor %}
