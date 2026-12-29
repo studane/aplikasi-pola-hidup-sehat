@@ -19,3 +19,13 @@
         <label>{{ 'Tanggal bangun' if jenis == 'tidur' else 'Tanggal' }}
             <input type="date" name="tanggal" value="{{ request.form.get('tanggal', tanggal) }}" required>
         </label>
+        <label>{{ kolom[1] }}
+                <input type="{{ kolom[2] }}" name="isi" required
+                       value="{{ request.form.get('isi', lama.isi if lama else '') }}"
+                       {% if kolom[2] == 'number' %}min="0" step="any"{% endif %}>
+            </label>
+            <label>{{ kolom[3] }}
+                <input type="{{ kolom[4] }}" name="nilai" required
+                       value="{{ request.form.get('nilai', lama.nilai if lama else '') }}"
+                       {% if kolom[4] == 'number' %}min="0" step="any"{% endif %}>
+            </label>
