@@ -75,3 +75,19 @@ class CatatanMakan(AktivitasHarian):
 
     def __str__(self):
         return f"{self.isi} pukul {self.nilai}"
+
+class CatatanAir(AktivitasHarian):
+    jenis = "air"
+
+    def hitungNilai(self):
+        jumlah = angka(self.isi)
+        target = angka(self.nilai)
+        if target == 0:
+            raise ValueError("Target air harus lebih dari nol.")
+        persen = jumlah / target * 100
+        if not isfinite(persen):
+            raise ValueError("Periksa kembali jumlah dan target air.")
+        return persen
+
+    def __str__(self):
+        return f"{angka(self.isi):g} dari {angka(self.nilai):g} mL"
