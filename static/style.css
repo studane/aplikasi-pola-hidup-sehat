@@ -1,0 +1,4 @@
+* { box-sizing: border-box; }
+body { background: #f2f7f4; color: #203b35; font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
+main { max-width: 900px; margin: 40px auto; padding: 0 10px; overflow-wrap: anywhere; }
+.kecil { max-width: 470px; margin-top: 8vh; }
