@@ -20,3 +20,8 @@ def get_db():
         g.koneksi = KoneksiDatabase(app.config["DATABASE"])
         g.koneksi.init_db()
     return g.koneksi
+
+@app.teardown_appcontext
+def close_db(error):
+    if "koneksi" in g:
+        g.koneksi.db.close()
