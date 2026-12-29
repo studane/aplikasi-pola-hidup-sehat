@@ -37,3 +37,32 @@ def riwayat():
     if "nim" not in session:
         abort(403, "Buka profil dahulu.")
     return RiwayatAktivitas(get_db().db, session["nim"])
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    if request.method == "POST":
+        try:
+            orang = Mahasiswa(request.form["nim"], request.form["nama"])
+            get_db().bukaProfil(orang)
+            session.clear()
+            session["nim"] = orang.getNim()
+            session["nama"] = orang.nama
+            return redirect(url_for("index"))
+        except ValueError as error:
+            flash(str(error))
+
+    if "nim" not in session:
+        return render_template("index.html")
+
+    try:
+        tanggal = cek_tanggal(request.args.get("tanggal", date.today().isoformat()))
+    except ValueError as error:
+        flash(str(error))
+        return redirect(url_for("index"))
+
+    semua = request.args.get("semua") == "1"
+    hari_ini = riwayat().lihat(tanggal)
+    hasil = EvaluasiPolaHidup(hari_ini).ringkasan()
+    data = riwayat().lihat() if semua else hari_ini
+    return render_template("index.html", tanggal=tanggal, semua=semua, hasil=hasil,
+                           data=data, pilihan=FORM)
