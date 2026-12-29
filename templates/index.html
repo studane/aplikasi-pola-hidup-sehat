@@ -50,3 +50,13 @@
                 <button>Tampilkan</button>
             </form>
         </div>
+        <div class="ringkasan">
+            {% for jenis, kolom in pilihan.items() %}
+            <div>
+                {{ kolom[0] }}
+                <strong>{{ hasil[jenis] }}</strong>
+                <a href="{{ url_for('tambah', jenis=jenis, tanggal=tanggal) }}">+ Catat {{ kolom[0]|lower }}</a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
