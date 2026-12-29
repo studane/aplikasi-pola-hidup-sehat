@@ -117,3 +117,22 @@ def buat_aktivitas(jenis, tanggal, isi, nilai):
         raise ValueError("Jenis aktivitas tidak tersedia.")
     kegiatan.hitungNilai() 
     return kegiatan
+
+class EvaluasiPolaHidup:
+    def __init__(self, data):
+        self.data = data
+
+    def ringkasan(self):
+        total = {}
+        for kegiatan in self.data:
+            jenis = kegiatan.jenis
+            total[jenis] = total.get(jenis, 0) + kegiatan.hitungNilai()
+
+        satuan = {"tidur": " jam", "makan": " kali", "air": "%", "olahraga": " menit"}
+        hasil = {}
+        for jenis in satuan:
+            if jenis in total:
+                hasil[jenis] = f"{round(total[jenis], 2):g}".replace(".", ",") + satuan[jenis]
+            else:
+                hasil[jenis] = "Belum ada"
+        return hasil
