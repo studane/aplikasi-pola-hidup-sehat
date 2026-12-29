@@ -79,3 +79,18 @@ def ubah(nomor):
     if lama is None:
         abort(404)
     return formulir(lama.jenis, lama)
+
+def formulir(jenis, lama):
+    daftar = riwayat()
+    tanggal = lama.tanggal if lama else request.args.get("tanggal", date.today().isoformat())
+    if request.method == "POST":
+        try:
+            f = request.form
+            baru = buat_aktivitas(jenis, f["tanggal"], f["isi"], f["nilai"])
+            daftar.simpan(baru, lama.id if lama else None)
+            flash("Catatan berhasil disimpan.")
+            return redirect(url_for("index", tanggal=baru.tanggal))
+        except ValueError as error:
+            flash(str(error))
+    return render_template("form.html", jenis=jenis, kolom=FORM[jenis],
+                           tanggal=tanggal, lama=lama)
