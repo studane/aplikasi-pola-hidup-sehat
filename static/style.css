@@ -27,3 +27,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 14px; text-align: le
 td, th { padding: 12px 6px; border-bottom: 1px solid #deebe4; }
 th { color: #537065; font-size: 14px; }
 td form { display: inline; }
+td:last-child, td:first-child { white-space: nowrap; }
+@media (max-width: 680px) {
+    main { margin-top: 22px; padding: 0 4px; }
+    section { padding: 15px; }
+    .baris form { display: flex; gap: 5px; width: 100%; }
+    .baris input { flex: 1; width: 0; padding: 5px; }
+    .ringkasan { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ringkasan div { padding: 10px; }
+    strong { font-size: 18px; }
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid #deebe4; padding: 10px 0; }
+    td { border: none; padding: 3px 0; }
+    td:nth-child(2) { font-weight: bold; grid-area: 1 / 1; }
+    td:nth-child(3), td:last-child { grid-column: span 2; }
+}
