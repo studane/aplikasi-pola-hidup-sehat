@@ -13,3 +13,9 @@
     {% for pesan in get_flashed_messages() %}
         <p role="alert" class="pesan">{{ pesan }}</p>
     {% endfor %}
+    <section>
+    <form method="post">
+        <input type="hidden" name="token" value="{{ session.token }}">
+        <label>{{ 'Tanggal bangun' if jenis == 'tidur' else 'Tanggal' }}
+            <input type="date" name="tanggal" value="{{ request.form.get('tanggal', tanggal) }}" required>
+        </label>
