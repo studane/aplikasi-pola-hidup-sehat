@@ -17,3 +17,12 @@ def cek_jam(teks):
         return datetime.strptime(teks, "%H:%M")
     except ValueError:
         raise ValueError("Gunakan format jam 24 jam, misalnya 06:30.") from None
+
+def angka(teks):
+    try:
+        nilai = float(str(teks).replace(",", "."))
+    except ValueError:
+        raise ValueError("Isian harus berupa angka.") from None
+    if not isfinite(nilai) or nilai < 0:
+        raise ValueError("Masukkan angka valid yang tidak negatif.")
+    return nilai
